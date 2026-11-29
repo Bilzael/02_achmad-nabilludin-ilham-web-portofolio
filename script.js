@@ -175,61 +175,64 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
+
 /* ================= CONTACT FORM VALIDATION ================= */
 
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
-contactForm.addEventListener('submit', (event) => {
-    event.preventDefault();
+if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', (event) => {
+        event.preventDefault();
 
-    const name = document.getElementById('fullName').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const subject = document.getElementById('subject').value.trim();
-    const message = document.getElementById('message').value.trim();
+        const name = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const subject = document.getElementById('subject').value.trim();
+        const message = document.getElementById('message').value.trim();
 
-    if (!name || !email || !subject || !message) {
-        formStatus.textContent = 'Mohon lengkapi nama, email, subjek, dan pesan terlebih dahulu.';
-        formStatus.className = 'form-status error';
-        return;
-    }
-
+        if (!name || !email || !subject || !message) {
+            formStatus.textContent =
+                'Mohon lengkapi nama, email, subjek, dan pesan terlebih dahulu.';
+            formStatus.className = 'form-status error';
+            return;
         }
-      });
-    });
-  });
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-        formStatus.textContent = 'Format alamat email belum valid.';
-        formStatus.className = 'form-status error';
-        return;
-    }
 
-    formStatus.textContent = `Terima kasih, ${name}! Pesan berhasil divalidasi dan siap dikirim.`;
-    formStatus.className = 'form-status success';
-    contactForm.reset();
-});
-// ==========================================
-// KODE FILTER SERTIFIKAT
-// ==========================================
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+            formStatus.textContent = 'Format alamat email belum valid.';
+            formStatus.className = 'form-status error';
+            return;
+        }
+
+        formStatus.textContent =
+            `Terima kasih, ${name}! Pesan berhasil divalidasi dan siap dikirim.`;
+
+        formStatus.className = 'form-status success';
+        contactForm.reset();
+    });
+}
+
+/* ================= KODE FILTER SERTIFIKAT ================= */
+
 const filterButtons = document.querySelectorAll('.filter-btn');
 const certificateCards = document.querySelectorAll('.certificate-card');
 
 filterButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    filterButtons.forEach(btn => btn.classList.remove('active'));
-    button.classList.add('active');
+    button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
 
-    const filterValue = button.getAttribute('data-filter');
+        const filterValue = button.getAttribute('data-filter');
 
-    certificateCards.forEach(card => {
-      const category = card.getAttribute('data-category');
+        certificateCards.forEach(card => {
+            const category = card.getAttribute('data-category');
 
-      if (filterValue === 'all' || category === filterValue) {
-        card.style.display = 'block';
-      } else {
-        card.style.display = 'none';
-      }
+            if (filterValue === 'all' || category === filterValue) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
     });
-  });
 });
