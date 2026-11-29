@@ -1081,11 +1081,18 @@ h1 span,
 /* CERTIFICATE */
 
 .certificate-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
-    max-width: 650px;
+    width: 100%;
+    max-width: 1000px;
     margin: 35px auto;
+}
+
+@media (max-width: 768px) {
+    .certificate-list {
+        grid-template-columns: 1fr;
+    }
 }
 
 .certificate-item {
