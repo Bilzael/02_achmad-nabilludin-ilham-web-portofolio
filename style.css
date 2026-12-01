@@ -1524,7 +1524,7 @@ h1 span,
     }
 }
 
-/* MENYATUKAN FOTO DENGAN BACKGROUND WEBSITE */
-.img-halo {
-    mix-blend-mode: screen;
+/* MEMBUAT LATAR HITAM FOTO MENYATU */
+.home-img .img-halo img {
+    mix-blend-mode: screen !important;
 }
