@@ -1270,3 +1270,141 @@ h1 span,
         font-size: 19px;
     }
 }
+
+/* ===== KEAHLIAN SECTION ===== */
+
+.skills {
+    min-height: 100vh;
+    padding: 10rem 9% 7rem;
+    background: var(--bg-color);
+}
+
+.skills-header {
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+.skills-header span {
+    font-size: 1.3rem;
+    color: var(--main-color);
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.skills-header h2 {
+    font-size: 3.5rem;
+    margin: 1.5rem 0;
+    color: var(--text-color);
+}
+
+.skills-header p {
+    font-size: 1.5rem;
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.skills-card {
+    background: var(--second-bg-color);
+    padding: 2.5rem;
+    border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: .3s ease;
+}
+
+.skills-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--main-color);
+}
+
+.skills-title {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.skills-title i {
+    font-size: 2.8rem;
+    color: var(--main-color);
+    padding: 1rem;
+    background: rgba(183,0,255,0.12);
+    border-radius: 1rem;
+}
+
+.skills-title h3 {
+    font-size: 1.8rem;
+    color: var(--text-color);
+}
+
+.skills-title small {
+    font-size: 1.2rem;
+    color: #aaa;
+}
+
+.skill {
+    margin-bottom: 2.5rem;
+}
+
+.skill-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.skill-info h4 {
+    font-size: 1.5rem;
+    color: var(--text-color);
+}
+
+.skill-info span {
+    font-size: 1.2rem;
+    color: var(--main-color);
+    background: rgba(183,0,255,0.12);
+    padding: .5rem 1rem;
+    border-radius: 1rem;
+    white-space: nowrap;
+}
+
+.progress {
+    width: 100%;
+    height: .6rem;
+    background: rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #00cfff;
+    border-radius: 1rem;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 991px) {
+    .skills-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .skills {
+        padding: 10rem 5% 5rem;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-header h2 {
+        font-size: 2.8rem;
+    }
+}
