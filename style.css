@@ -1523,3 +1523,8 @@ h1 span,
         padding: 1.5rem;
     }
 }
+
+/* MENYATUKAN FOTO DENGAN BACKGROUND WEBSITE */
+.img-halo img {
+    mix-blend-mode: screen;
+}
