@@ -1408,3 +1408,118 @@ h1 span,
         font-size: 2.8rem;
     }
 }
+
+
+/* ===== KEAHLIAN BILZAEL - UKURAN SEPERTI REFERENSI ===== */
+
+.skills {
+    min-height: auto;
+    padding: 7rem 0 5rem;
+}
+
+.skills-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.skills-header span {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+.skills-header h2 {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+}
+
+.skills-header p {
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    max-width: 1120px;
+    width: 92%;
+    margin: 0 auto;
+}
+
+.skills-card {
+    padding: 1.8rem;
+    border-radius: 1.3rem;
+}
+
+.skills-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.skills-title i {
+    font-size: 1.8rem;
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+}
+
+.skills-title h3 {
+    font-size: 1.15rem;
+}
+
+.skills-title small {
+    font-size: 0.85rem;
+}
+
+.skill {
+    margin-bottom: 1.3rem;
+}
+
+.skill-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem;
+    margin-bottom: 0.6rem;
+}
+
+.skill-info h4 {
+    font-size: 0.95rem;
+}
+
+.skill-info span {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    white-space: nowrap;
+}
+
+.progress {
+    height: 6px;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+    .skills-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    .skills {
+        padding: 6rem 0 4rem;
+    }
+
+    .skills-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-header h2 {
+        font-size: 2rem;
+    }
+
+    .skills-card {
+        padding: 1.5rem;
+    }
+}
