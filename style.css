@@ -1525,6 +1525,6 @@ h1 span,
 }
 
 /* MENYATUKAN FOTO DENGAN BACKGROUND WEBSITE */
-.img-halo img {
+.img-halo {
     mix-blend-mode: screen;
 }
