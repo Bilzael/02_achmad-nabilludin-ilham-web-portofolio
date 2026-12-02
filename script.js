@@ -236,3 +236,61 @@ filterButtons.forEach(button => {
         });
     });
 });
+
+const translations = {
+    "Beranda": "Home",
+    "Tentang Saya": "About Me",
+    "Pendidikan": "Education",
+    "Keahlian": "Skills",
+    "Project": "Projects",
+    "Sertifikat": "Certificates",
+    "Kontak": "Contact",
+    "Hubungi Saya": "Contact Me",
+    "Download CV": "Download Resume",
+    "Lihat Project Saya": "View My Projects",
+    "Tentang": "About",
+    "Nama Lengkap": "Full Name",
+    "Alamat Email": "Email Address",
+    "Kirim Pesan": "Send Message",
+    "Pencapaian Saya": "My Achievements",
+    "Layanan & Keahlian": "Services & Skills",
+    "Terhubung Dengan Saya": "Connect With Me",
+    "Mari Berkolaborasi": "Let's Collaborate",
+    "Halo, Nama Saya": "Hello, My Name Is"
+};
+
+const originalTexts = new Map();
+
+function changeLanguage(lang) {
+    document.querySelectorAll("body *").forEach(element => {
+        if (element.children.length === 0) {
+            if (!originalTexts.has(element)) {
+                originalTexts.set(element, element.textContent);
+            }
+
+            const original = originalTexts.get(element).trim();
+
+            element.textContent =
+                lang === "en"
+                ? (translations[original] || original)
+                : originalTexts.get(element);
+        }
+    });
+
+    document.getElementById("lang-id").classList.toggle(
+        "active", lang === "id"
+    );
+
+    document.getElementById("lang-en").classList.toggle(
+        "active", lang === "en"
+    );
+
+    localStorage.setItem("portfolio-language", lang);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const savedLanguage =
+        localStorage.getItem("portfolio-language") || "id";
+
+    changeLanguage(savedLanguage);
+});
